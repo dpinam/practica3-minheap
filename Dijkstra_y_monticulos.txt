@@ -1,0 +1,32 @@
+APLICACIÓN DE LOS MONTÍCULOS AL ALGORITMO DE DIJKSTRA
+
+El algoritmo de Dijkstra encuentra los caminos de costo mínimo desde un
+vértice origen hacia todos los demás vértices de un grafo con pesos no
+negativos. Funciona de forma "voraz": en cada paso toma, entre los vértices
+cuya distancia aún no es definitiva, el que tiene la menor distancia
+conocida desde el origen, lo da por resuelto y utiliza sus aristas para
+intentar mejorar (relajar) las distancias de sus vecinos.
+
+La operación que domina el algoritmo es, entonces, "obtener el vértice
+pendiente con la menor distancia". Aquí es donde entra el montículo mínimo,
+que se usa como cola de prioridad:
+
+1. Se insertan en el montículo los vértices (o pares vértice-distancia)
+   usando la distancia como clave. Al inicio, el origen tiene distancia 0 y
+   los demás infinito.
+2. eliminarMin() entrega en cada iteración el vértice más cercano al origen
+   que aún no se ha procesado. Como la cima del montículo siempre es la
+   clave más pequeña, no hace falta recorrer todos los vértices para
+   encontrarlo.
+3. Cuando al relajar una arista se encuentra una distancia menor para un
+   vecino, se inserta (o se actualiza) ese vecino en el montículo con su
+   nueva distancia, y upHeapify() lo acomoda en la posición correcta.
+4. El proceso termina cuando el montículo queda vacío (o cuando se extrae el
+   vértice destino, si solo interesa un camino).
+
+Eficiencia: si el algoritmo buscara el mínimo recorriendo un arreglo sin
+ordenar, cada búsqueda costaría O(V) y el total sería O(V^2). Con un
+montículo binario, insertar y eliminarMin cuestan O(log n), y el algoritmo
+completo pasa a O((V + E) log V). En grafos dispersos (donde E es mucho menor
+que V^2) la mejora es muy grande, razón por la cual el montículo es la
+estructura estándar para implementar Dijkstra en la práctica.
